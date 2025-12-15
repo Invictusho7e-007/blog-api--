@@ -40,16 +40,16 @@ export class UsersService {
   }
 
   // create user
-  createUser(data: { name: string; age: number; email: string }) {
+  createUser(data: { name: string; age: number; email: string; status?: 'active' | 'inactive' }) {
     const newMember = {
       id: Math.floor(Math.random() * 10000),
       name: data.name,
       age: data.age,
       email: data.email,
-      status: 'active',
+      status: 'active' as const,
     };
 
-    members.push(newMember);
+    members.push( newMember );
     return newMember;
   }
 
